@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Ventas</title>
+    <style>
+        body {
+            background-color: #f4f0e6;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #5b2c6f;
+        }
+
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 8px 12px;
+        }
+
+        .bajo {
+            color: red;
+            font-weight: bold;
+        }
+
+        .aceptable {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .excelente {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Control de Ventas</h1>
+
+<script>
+    let vendedor = prompt("Ingrese el nombre del vendedor:");
+    let categoria = prompt("Ingrese la categoría del producto vendido (1, 2 o 3):");
+
+    let precioUnitario = 0;
+    let nombreProducto = "";
+
+    switch (categoria) {
+        case "1":
+            precioUnitario = 15000;
+            nombreProducto = "Producto Básico";
+            break;
+        case "2":
+            precioUnitario = 25000;
+            nombreProducto = "Producto Estándar";
+            break;
+        case "3":
+            precioUnitario = 40000;
+            nombreProducto = "Producto Premium";
+            break;
+        default:
+            alert("Categoría no válida. Se asignará Producto Básico por defecto.");
+            precioUnitario = 15000;
+            nombreProducto = "Producto Básico";
+    }
+
+    let ventas = [];
+    let totalUnidades = 0;
+    let totalVentas = 0;
+    let continuar;
+    let dia = 1;
+
+    do {
+        let cantidad = parseInt(prompt("Ingrese la cantidad vendida en el día " + dia + ":"));
+        ventas.push({
+            dia: dia,
+            producto: nombreProducto,
+            cantidad: cantidad,
+            precio: precioUnitario
+        });
+
+        totalUnidades += cantidad;
+        totalVentas += cantidad * precioUnitario;
+
+        continuar = prompt("¿Desea registrar otro día? (si/no):").toLowerCase();
+        if (continuar === "si") {
+            let nuevaCategoria = prompt("Ingrese la categoría del producto vendido (1, 2 o 3):");
+
+            switch (nuevaCategoria) {
+                case "1":
+                    precioUnitario = 15000;
+                    nombreProducto = "Producto Básico";
+                    break;
+                case "2":
+                    precioUnitario = 25000;
+                    nombreProducto = "Producto Estándar";
+                    break;
+                case "3":
+                    precioUnitario = 40000;
+                    nombreProducto = "Producto Premium";
+                    break;
+                default:
+                    alert("Categoría no válida. Se asignará Producto Básico por defecto.");
+                    precioUnitario = 15000;
+                    nombreProducto = "Producto Básico";
+            }
+
+            dia++;
+        }
+    } while (continuar === "si");
+
+    let desempeño = "";
+    let clase = "";
+
+    if (totalVentas < 100000) {
+        desempeño = "Desempeño bajo";
+        clase = "bajo";
+    } else if (totalVentas <= 250000) {
+        desempeño = "Desempeño aceptable";
+        clase = "aceptable";
+    } else {
+        desempeño = "Desempeño excelente";
+        clase = "excelente";
+    }
+
+    document.write("<h2>Ventas Diarias</h2>");
+    document.write("<table>");
+    document.write("<tr><th>Día</th><th>Producto</th><th>Cantidad Vendida</th><th>Precio Unitario</th><th>Total del Día</th></tr>");
+    for (let i = 0; i < ventas.length; i++) {
+        let diaVenta = ventas[i];
+        let totalDia = diaVenta.cantidad * diaVenta.precio;
+        document.write("<tr><td>" + diaVenta.dia + "</td><td>" + diaVenta.producto + "</td><td>" + diaVenta.cantidad + "</td><td>$" + diaVenta.precio + "</td><td>$" + totalDia + "</td></tr>");
+    }
+    document.write("</table>");
+
+    document.write("<h2>Resumen Final</h2>");
+    document.write("<table>");
+    document.write("<tr><th>Vendedor</th><td>" + vendedor + "</td></tr>");
+    document.write("<tr><th>Total de unidades vendidas</th><td>" + totalUnidades + "</td></tr>");
+    document.write("<tr><th>Total de ventas</th><td>$" + totalVentas + "</td></tr>");
+    document.write("<tr><th>Nivel de desempeño</th><td class='" + clase + "'>" + desempeño + "</td></tr>");
+    document.write("</table>");
+</script>
+
+</body>
+</html>
